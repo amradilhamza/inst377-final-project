@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about the Study Spot Finder project.">
+    <title>About | Study Spot Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/common.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-wrap" aria-label="Main navigation">
+            <a class="brand" href="/">Study Spot Finder</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/spots">Find Spots</a></li>
+                <li><a class="active" href="/about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero compact-hero">
+            <div>
+                <p class="eyebrow">About the project</p>
+                <h1>A simple answer to a common campus problem.</h1>
+                <p class="hero-copy">Students need different environments for quiet work, group projects, coffee breaks, and long study sessions. The useful information is often spread across several websites.</p>
+            </div>
+        </section>
+
+        <section class="section-block about-grid">
+            <article class="panel">
+                <span class="number-badge">01</span>
+                <h2>The problem</h2>
+                <p>Students can waste time searching for a location that is open, nearby, and suitable for the work they need to finish.</p>
+            </article>
+            <article class="panel">
+                <span class="number-badge">02</span>
+                <h2>The solution</h2>
+                <p>Study Spot Finder combines public map data with student reviews so users can compare places before traveling.</p>
+            </article>
+            <article class="panel">
+                <span class="number-badge">03</span>
+                <h2>The technology</h2>
+                <p>The application uses Express, Supabase, OpenStreetMap, Leaflet, Chart.js, HTML, CSS, and JavaScript.</p>
+            </article>
+        </section>
+
+        <section class="section-block data-section">
+            <div>
+                <p class="eyebrow">How the data moves</p>
+                <h2>One application, three backend actions</h2>
+            </div>
+            <ol class="process-list">
+                <li>The browser asks the Express server for nearby study locations.</li>
+                <li>The server requests location data from OpenStreetMap.</li>
+                <li>The browser asks the server for reviews stored in Supabase.</li>
+                <li>Students submit new reviews through the server to Supabase.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Study Spot Finder · INST377 Final Project</p>
+    </footer>
+</body>
+</html>

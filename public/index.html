@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find libraries and cafes near the University of Maryland.">
+    <title>Study Spot Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/home.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-wrap" aria-label="Main navigation">
+            <a class="brand" href="/">Study Spot Finder</a>
+            <ul class="nav-links">
+                <li><a class="active" href="/">Home</a></li>
+                <li><a href="/spots">Find Spots</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero home-hero">
+            <div>
+                <p class="eyebrow">Made for UMD students</p>
+                <h1>Find a better place to study.</h1>
+                <p class="hero-copy">Explore nearby libraries and cafes, view them on a map, and read reviews from other students.</p>
+                <a class="button primary-button" href="/spots">Find a Study Spot</a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-card art-card-one">Quiet libraries</div>
+                <div class="art-card art-card-two">Nearby cafes</div>
+                <div class="art-card art-card-three">Student reviews</div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Live location data</p>
+                    <h2>What you can discover</h2>
+                </div>
+                <p id="home-status" class="status" aria-live="polite">Loading nearby study spots...</p>
+            </div>
+            <div class="home-grid">
+                <div class="panel chart-panel">
+                    <h3>Location types near campus</h3>
+                    <div class="chart-area"><canvas id="category-chart"></canvas></div>
+                </div>
+                <div class="panel">
+                    <h3>Featured locations</h3>
+                    <div id="featured-spots" class="featured-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-strip">
+            <div>
+                <p class="eyebrow">Your next study session</p>
+                <h2>Compare options before you leave.</h2>
+            </div>
+            <a class="button light-button" href="/spots">Open the Map</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Study Spot Finder · INST377 Final Project</p>
+    </footer>
+</body>
+</html>

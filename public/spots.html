@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search for study spots near the University of Maryland.">
+    <title>Find Spots | Study Spot Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3ynh17SxB89pKp5LwXJmZqkW2mS94=" crossorigin="">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/spots.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-wrap" aria-label="Main navigation">
+            <a class="brand" href="/">Study Spot Finder</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a class="active" href="/spots">Find Spots</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero compact-hero spots-heading">
+            <div>
+                <p class="eyebrow">Explore nearby</p>
+                <h1>Find your study spot.</h1>
+            </div>
+            <div class="filter-controls">
+                <label for="spot-search">Search locations</label>
+                <input id="spot-search" type="search" placeholder="Search by name or address">
+                <div class="filter-buttons" aria-label="Filter by location type">
+                    <button class="filter-button active" data-filter="all" type="button">All</button>
+                    <button class="filter-button" data-filter="library" type="button">Libraries</button>
+                    <button class="filter-button" data-filter="cafe" type="button">Cafes</button>
+                </div>
+            </div>
+        </section>
+
+        <p id="spots-status" class="status centered-status" aria-live="polite">Loading study spots...</p>
+
+        <section class="explorer-grid">
+            <div class="panel map-panel">
+                <div id="map" aria-label="Map of nearby study spots"></div>
+            </div>
+            <div class="panel list-panel">
+                <h2>Nearby locations</h2>
+                <div id="spot-list" class="spot-list"></div>
+            </div>
+        </section>
+
+        <section class="section-block review-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Student feedback</p>
+                    <h2>Reviews</h2>
+                </div>
+                <p id="review-status" class="status" aria-live="polite">Choose a location to read or add reviews.</p>
+            </div>
+
+            <div class="review-grid">
+                <form id="review-form" class="panel review-form">
+                    <h3>Add a review</h3>
+                    <label for="selected-spot">Selected location</label>
+                    <input id="selected-spot" type="text" placeholder="Select a location above" readonly required>
+                    <input id="selected-spot-id" type="hidden">
+
+                    <label for="reviewer-name">Your name</label>
+                    <input id="reviewer-name" type="text" maxlength="50" required>
+
+                    <label for="rating">Rating</label>
+                    <select id="rating" required>
+                        <option value="">Choose a rating</option>
+                        <option value="5">5 Excellent</option>
+                        <option value="4">4 Good</option>
+                        <option value="3">3 Average</option>
+                        <option value="2">2 Below average</option>
+                        <option value="1">1 Poor</option>
+                    </select>
+
+                    <label for="comment">Comment</label>
+                    <textarea id="comment" maxlength="300" rows="4" required></textarea>
+                    <button class="button primary-button" type="submit">Submit Review</button>
+                </form>
+
+                <div class="panel">
+                    <h3 id="reviews-title">Recent reviews</h3>
+                    <div id="reviews-list" class="reviews-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Study Spot Finder · INST377 Final Project</p>
+    </footer>
+</body>
+</html>
